@@ -1,0 +1,88 @@
+---
+title: "SAP BTP Integration Patterns for 2025"
+description: "The five integration patterns that separate scalable BTP landscapes from brittle point-to-point nightmares."
+publishedAt: "2026-01-15T09:00:00Z"
+author: "DXF Team"
+tags: ["BTP", "Integration", "Architecture"]
+featured: true
+---
+
+## Why your BTP integration strategy matters more than ever
+
+SAP BTP has matured. The question for 2025 is no longer *can* you integrate on BTP — it's whether the integrations you build will survive upgrade cycles, team changes, and the inevitable complexity creep that follows early success.
+
+Most of the integration debt we inherit isn't caused by poor developers. It's caused by the absence of patterns.
+
+Here are the five patterns that separate scalable BTP landscapes from brittle ones.
+
+---
+
+## 1. Event-first over point-to-point
+
+Point-to-point integrations (A calls B directly) are the easiest to build and the hardest to maintain. Every new consumer requires a producer change. Every outage cascades.
+
+**SAP Event Mesh** (or Kafka where latency demands it) decouples producers from consumers. The producer emits a business event — `BusinessPartner.Created`, `SalesOrder.Confirmed` — and consumers subscribe independently.
+
+**When to use it:** High-volume, multi-consumer scenarios. Anything where you can tolerate eventual consistency.
+
+**When NOT to use it:** Real-time synchronous processes (stock checks, credit limits) where the caller needs a response before proceeding.
+
+---
+
+## 2. API-mediated access over direct BAPI calls
+
+Calling BAPIs or function modules directly from CPI iFlows or external apps creates tight coupling to the S/4HANA internal API surface. When SAP deprecates or changes an FM, your integration breaks.
+
+The pattern: expose a **stable OData or REST API** (via SAP Gateway or CAP) that wraps the internal calls. Your integration consumers talk to the stable API. The internal coupling lives in one place.
+
+---
+
+## 3. Idempotent iFlows
+
+CPI iFlows run at-least-once. Network retries, tenant restarts, and monitoring-triggered replays can result in duplicate message processing.
+
+Every iFlow that writes data should be idempotent: processing the same message twice produces the same result as processing it once.
+
+Implement this with a **JMS idempotency store** (BTP) keyed on a stable message ID. Check before write, skip if already processed.
+
+---
+
+## 4. CAP for extensions, not FMs
+
+The era of ABAP Function Module extensions is ending. Every in-system extension creates technical debt that accumulates with every S/4 release.
+
+**CAP (Cloud Application Programming model)** provides a side-by-side alternative: your extension logic runs outside of SAP core, communicates via stable OData APIs, and survives upgrades without SAP Basis involvement.
+
+The tradeoff: latency (one extra hop) and operational complexity (another CF or Kyma service to run). Accept the tradeoff. Your upgrade path will thank you.
+
+---
+
+## 5. Observability from day one
+
+Integration failures are silent by default. A CPI iFlow that starts failing at 2am on a Friday will often not surface until Monday — if you're lucky.
+
+Build observability in from day one:
+
+- **Alert policies** on iFlow errors (CPI → SAP Alert Notification → PagerDuty / Teams)
+- **Structured message logging** with correlation IDs
+- **End-to-end message tracing** at the API level
+
+This isn't gold-plating. It's the difference between discovering a failure in a monitoring dashboard and discovering it via an angry customer.
+
+---
+
+## Summary
+
+| Pattern | Anti-pattern it replaces |
+|---------|-------------------------|
+| Event-first | Point-to-point direct calls |
+| API-mediated access | Direct BAPI/FM coupling |
+| Idempotent iFlows | At-most-once assumptions |
+| CAP extensions | ABAP in-system modifications |
+| Observability from day one | Hope-driven monitoring |
+
+These aren't complex. The hard part is enforcing them consistently across a team, across time. That's where governance (CPI design guidelines, CAP templates, shared iFlow libraries) comes in.
+
+---
+
+*DXF specialises in SAP BTP architecture and delivery. [Talk to us](/contact) if you're building or scaling a BTP landscape.*

@@ -1,0 +1,11 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+
+# Host
+Host: https://dxf.io
+
+# Sitemaps
+Sitemap: https://dxf.io/sitemap.xml

@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── DXF Design Tokens ────────────────────────────────────────────────────────
+   Source: DXF Brand Guidelines v1.0 (DXF-19)
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Dark mode (default) */
+:root,
+.dark {
+  /* Brand primaries */
+  --color-obsidian:       #0A0A0F;
+  --color-arctic:         #F5F5F7;
+  --color-indigo:         #4F46E5;
+  --color-violet:         #7C3AED;
+  --color-sapphire:       #0EA5E9;
+
+  /* Surfaces */
+  --color-surface:        #0A0A0F;
+  --color-surface-subtle: #18181F;
+  --color-surface-raised: #1E1E2E;
+  --color-surface-overlay:#2D2D3A;
+
+  /* Text */
+  --color-ink:         #F5F5F7;
+  --color-ink-muted:   #9CA3AF;
+  --color-ink-subtle:  #6B7280;
+  --color-ink-inverse: #0A0A0F;
+
+  /* Accent */
+  --color-accent:       #4F46E5;
+  --color-accent-hover: #6366F1;
+  --color-accent-muted: rgba(79,70,229,0.12);
+  --color-accent-soft:  rgba(79,70,229,0.08);
+
+  /* Borders */
+  --color-border:       #2D2D3A;
+  --color-border-strong:#4B5563;
+
+  /* Semantic */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error:   #EF4444;
+  --color-info:    #38BDF8;
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Shadows (dark mode) */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 40px rgba(79,70,229,0.25);
+}
+
+/* Light mode overrides */
+.light {
+  --color-surface:        #F5F5F7;
+  --color-surface-subtle: #EBEBEF;
+  --color-surface-raised: #E0E0E8;
+  --color-surface-overlay:#D1D1DB;
+
+  --color-ink:         #0A0A0F;
+  --color-ink-muted:   #4B5563;
+  --color-ink-subtle:  #9CA3AF;
+  --color-ink-inverse: #F5F5F7;
+
+  --color-accent:       #4F46E5;
+  --color-accent-hover: #4338CA;
+  --color-accent-muted: rgba(79,70,229,0.10);
+  --color-accent-soft:  rgba(79,70,229,0.06);
+
+  --color-border:       #D1D1DB;
+  --color-border-strong:#9CA3AF;
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:   0 4px 12px rgba(0,0,0,0.12);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.16);
+  --shadow-glow: 0 0 40px rgba(79,70,229,0.15);
+}
+
+/* ─── Base Styles ──────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans;
+    min-height: 100svh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Utility Classes ──────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance  { text-wrap: balance; }
+  .text-pretty   { text-wrap: pretty; }
+
+  .section-padding {
+    @apply py-24 md:py-32 lg:py-[96px];
+  }
+
+  .container-content {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-8;
+  }
+
+  /* Gradient text utility */
+  .gradient-text {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass morphism */
+  .glass {
+    backdrop-filter: blur(12px);
+    background: rgba(24, 24, 31, 0.85);
+    border: 1px solid var(--color-border);
+  }
+
+  /* Glow effect */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Gradient background for CTA */
+  .bg-gradient-brand {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+  }
+
+  /* Hero glow overlay */
+  .hero-glow {
+    background: radial-gradient(ellipse at 30% 50%, rgba(79,70,229,0.15) 0%, transparent 70%);
+  }
+
+  /* Infinite marquee scroll */
+  .marquee-track {
+    animation: marquee var(--marquee-speed, 36s) linear infinite;
+    will-change: transform;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+}
+
+/* ─── Accessibility: Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Stop marquee */
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ─── Keyframe Animations ──────────────────────────────────────────────────── */
+
+/* Floating orb A — slow drift, indigo */
+@keyframes float-a {
+  0%,  100% { transform: translate(0,   0)    scale(1);    opacity: 0.15; }
+  25%        { transform: translate(40px, -25px) scale(1.07); opacity: 0.20; }
+  50%        { transform: translate(-20px, 18px) scale(0.96); opacity: 0.12; }
+  75%        { transform: translate(18px,  28px) scale(1.04); opacity: 0.18; }
+}
+
+/* Floating orb B — medium drift, violet */
+@keyframes float-b {
+  0%,  100% { transform: translate(0,   0)    scale(1);    opacity: 0.08; }
+  30%        { transform: translate(-50px,  20px) scale(1.10); opacity: 0.12; }
+  60%        { transform: translate( 30px, -38px) scale(0.92); opacity: 0.06; }
+  80%        { transform: translate(-18px,  10px) scale(1.05); opacity: 0.10; }
+}
+
+/* Floating orb C — subtle drift, sapphire */
+@keyframes float-c {
+  0%,  100% { transform: translate(0,   0);   opacity: 0.06; }
+  40%        { transform: translate(55px, 28px); opacity: 0.10; }
+  70%        { transform: translate(-28px, -18px); opacity: 0.04; }
+}
+
+/* Marquee scroll */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── Prose (MDX Blog) ─────────────────────────────────────────────────────── */
+.prose-dxf {
+  color: var(--color-ink);
+  max-width: 72ch;
+}
+
+.prose-dxf h1, .prose-dxf h2, .prose-dxf h3, .prose-dxf h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+}
+
+.prose-dxf h1 { font-size: 2.25rem; line-height: 1.15; }
+.prose-dxf h2 { font-size: 1.75rem; line-height: 1.2; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem; }
+.prose-dxf h3 { font-size: 1.375rem; line-height: 1.3; }
+
+.prose-dxf p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+  margin-bottom: 1.25em;
+}
+
+.prose-dxf a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-dxf a:hover { color: var(--color-accent-hover); }
+
+.prose-dxf code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.prose-dxf pre {
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+.prose-dxf pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose-dxf blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1.25rem;
+  margin-left: 0;
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.prose-dxf ul, .prose-dxf ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25em;
+}
+.prose-dxf li { line-height: 1.7; color: var(--color-ink-muted); margin-bottom: 0.35em; }
+
+.prose-dxf table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.9rem;
+}
+.prose-dxf th {
+  background: var(--color-surface-subtle);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-subtle);
+  border-bottom: 1px solid var(--color-border);
+}
+.prose-dxf td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink-muted);
+}
+.prose-dxf tr:last-child td { border-bottom: none; }
+
+.prose-dxf hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
